@@ -59,7 +59,7 @@ namespace LanguageService.Server {
         ],
         runtimeReferences: [
             importFrom("Nerdbank.Streams").pkg,
-            importFrom("System.IO.Pipelines").pkg, 
+            ...addIf(!BuildXLSdk.isNet10OrAbove, importFrom("System.IO.Pipelines").pkg), 
             importFrom("System.Collections.Immutable").pkg, 
         ],
     });

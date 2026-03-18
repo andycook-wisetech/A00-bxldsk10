@@ -12,9 +12,9 @@ namespace Native {
     @@public
     export const securityDlls = BuildXLSdk.isDotNetCoreOrStandard ? [
         // In netCoreApp2.2 accesscontrol is missing enum: System.Security.AccessControl.AccessControlType
-        importFrom("System.IO.Pipes.AccessControl").pkg,
+        ...addIf(!BuildXLSdk.isNet10OrAbove, importFrom("System.IO.Pipes.AccessControl").pkg),
 
-        importFrom("System.Threading.AccessControl").pkg,
+        ...addIf(!BuildXLSdk.isNet10OrAbove, importFrom("System.Threading.AccessControl").pkg),
 
         ...addIf(!BuildXLSdk.isDotNetCore,
             importFrom("System.Security.AccessControl").pkg,

@@ -65,7 +65,7 @@ namespace LanguageService.Server {
             importFrom("Microsoft.VisualStudio.LanguageServer.Protocol").pkg,
             importFrom("Nerdbank.Streams").pkg,
             importFrom("Validation").pkg,
-            importFrom("System.IO.Pipelines").pkg, 
+            ...addIf(!BuildXLSdk.isNet10OrAbove, importFrom("System.IO.Pipelines").pkg), 
             importFrom("Microsoft.Bcl.AsyncInterfaces").pkg
         ],
     });

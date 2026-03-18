@@ -135,19 +135,25 @@ export function getAsptNetCoreAssemblies() : Managed.ManagedNugetPackage[] {
 }
 
 function getWebFrameworkExclusions(): Managed.ManagedNugetPackage[] {
+    // For net10.0, the ASP.NET 10 framework provides v10 of all Extensions assemblies.
+    // We cannot replace them with NuGet v9 packages because other v10 framework assemblies
+    // (like Hosting) internally depend on v10 of these. So for net10.0, let the framework
+    // provide everything and don't add NuGet replacements.
     return [
-        importFrom("System.IO.Pipelines").pkg,
-        importFrom("System.Diagnostics.EventLog").pkg,
+        ...addIf(!BuildXLSdk.isNet10OrAbove, importFrom("System.IO.Pipelines").pkg),
+        ...addIf(!BuildXLSdk.isNet10OrAbove, importFrom("System.Diagnostics.EventLog").pkg),
         importFrom("System.Security.Cryptography.Pkcs").pkg,
         importFrom("System.Security.Cryptography.Xml").pkg,
-        importFrom("Microsoft.Extensions.DependencyInjection").pkg,
-        importFrom("Microsoft.Extensions.DependencyInjection.Abstractions").pkg,
-        importFrom("Microsoft.Extensions.Http").pkg,
-        importFrom("Microsoft.Extensions.Logging").pkg,
-        importFrom("Microsoft.Extensions.Logging.Abstractions").pkg,
-        importFrom("Microsoft.Extensions.Options").pkg,
-        importFrom("Microsoft.Extensions.Primitives").pkg,
-        importFrom("Microsoft.Extensions.ObjectPool").pkg
+        ...addIf(!BuildXLSdk.isNet10OrAbove,
+            importFrom("Microsoft.Extensions.DependencyInjection").pkg,
+            importFrom("Microsoft.Extensions.DependencyInjection.Abstractions").pkg,
+            importFrom("Microsoft.Extensions.Http").pkg,
+            importFrom("Microsoft.Extensions.Logging").pkg,
+            importFrom("Microsoft.Extensions.Logging.Abstractions").pkg,
+            importFrom("Microsoft.Extensions.Options").pkg,
+            importFrom("Microsoft.Extensions.Primitives").pkg,
+            importFrom("Microsoft.Extensions.ObjectPool").pkg
+        )
     ];
 }
 

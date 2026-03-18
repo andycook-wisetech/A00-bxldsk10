@@ -270,7 +270,11 @@ namespace BuildXL.Cache.MemoizationStoreAdapter
                 m_cache.EnumerateStrongFingerprints(context)
                     .Where(result => result.Succeeded)
                     .Select(result => Task.FromResult(result.Data.FromMemoization(CacheId)))
+#if NET10_0_OR_GREATER
+                    .ToBlockingEnumerable());
+#else
                     .ToEnumerable());
+#endif
         }
 
         private bool m_disposed;

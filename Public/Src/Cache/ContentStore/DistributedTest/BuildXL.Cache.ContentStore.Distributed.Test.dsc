@@ -112,7 +112,7 @@ namespace DistributedTest {
                     importFrom("Pipelines.Sockets.Unofficial").pkg,
                 ] 
                 : [
-                    importFrom("System.IO.Pipelines").pkg,            
+                    ...addIf(!BuildXLSdk.isNet10OrAbove, importFrom("System.IO.Pipelines").pkg),
                     ...(BuildXLSdk.isDotNetCore ? [] : [
                         importFrom("System.Runtime.CompilerServices.Unsafe").pkg,
                     ]),

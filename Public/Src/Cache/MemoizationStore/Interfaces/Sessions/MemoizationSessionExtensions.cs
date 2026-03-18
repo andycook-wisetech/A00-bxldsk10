@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using BuildXL.Cache.ContentStore.Interfaces.Extensions;
 using BuildXL.Cache.ContentStore.Interfaces.Results;
 using BuildXL.Cache.ContentStore.Interfaces.Sessions;
@@ -42,6 +43,9 @@ namespace BuildXL.Cache.MemoizationStore.Interfaces.Sessions
             this IAsyncEnumerable<T> enumerable,
             Func<T, bool> predicate)
         {
+#if NET10_0_OR_GREATER
+            return StopAfterCore(enumerable, predicate);
+#else
             return AsyncEnumerable.Create(
                 token =>
                 {
@@ -70,7 +74,26 @@ namespace BuildXL.Cache.MemoizationStore.Interfaces.Sessions
                         () => enumerator.Current,
                         () => enumerator.DisposeAsync());
                 });
+#endif
         }
+
+#if NET10_0_OR_GREATER
+        private static async IAsyncEnumerable<T> StopAfterCore<T>(
+            IAsyncEnumerable<T> enumerable,
+            Func<T, bool> predicate,
+            [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            await using var enumerator = enumerable.GetAsyncEnumerator(cancellationToken);
+            while (await enumerator.MoveNextAsync())
+            {
+                yield return enumerator.Current;
+                if (!predicate(enumerator.Current))
+                {
+                    yield break;
+                }
+            }
+        }
+#endif
 
         private static IAsyncEnumerable<GetSelectorResult> ToSelectorResults(Result<LevelSelectors> levelResult)
         {

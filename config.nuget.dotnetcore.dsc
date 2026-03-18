@@ -6,6 +6,7 @@ const core50Version = "5.0.0";
 const core60Version = "6.0.33";
 const core80Version = "8.0.21";
 const core90Version = "9.0.13";
+const core100Version = "10.0.5";
 
 // Microsoft.NETCore.Platforms has become out of sync with the rest of the packages that use core60Version
 // Updaters of this file might want to try to restore the sync: for now we are using the latest version we can
@@ -115,6 +116,25 @@ export const pkgs = [
     // See the comment re the version used.
     { id: "runtime.linux-x64.Microsoft.NETCore.DotNetHostResolver", version: core80Version, alias: "runtime.linux-x64.Microsoft.NETCore.DotNetHostResolver.8.0" },
     { id: "runtime.linux-x64.Microsoft.NETCore.DotNetHostPolicy", version: core80Version, alias: "runtime.linux-x64.Microsoft.NETCore.DotNetHostPolicy.8.0" },
+
+    // .NET 10
+
+    // .NET Core 10.0 Dependencies
+    { id: "Microsoft.NETCore.App.Ref", version: core100Version, alias: "Microsoft.NETCore.App.Ref100",
+        // This dll has a partial copy of System.Text.Json which causes collisions with real System.Text.Json
+        filesToExclude: [r`analyzers/dotnet/cs/System.Text.Json.SourceGeneration.dll`] },
+
+    // .NET Core win-x64 runtime deps
+    { id: "Microsoft.NETCore.App.Host.win-x64", version: core100Version, osSkip: [ "macOS", "unix" ], alias: "Microsoft.NETCore.App.Host.win-x64.10.0" },
+    { id: "Microsoft.NETCore.App.Runtime.win-x64", version: core100Version, osSkip: [ "macOS", "unix" ], alias: "Microsoft.NETCore.App.Runtime.win-x64.10.0" },
+
+    // .NET Core osx-x64 runtime deps
+    { id: "Microsoft.NETCore.App.Host.osx-x64", version: core100Version, alias: "Microsoft.NETCore.App.Host.osx-x64.10.0" },
+    { id: "Microsoft.NETCore.App.Runtime.osx-x64", version: core100Version, alias: "Microsoft.NETCore.App.Runtime.osx-x64.10.0"},
+
+    // .NET Core linux-x64 runtime deps
+    { id: "Microsoft.NETCore.App.Runtime.linux-x64", version: core100Version, alias: "Microsoft.NETCore.App.Runtime.linux-x64.10.0" },
+    { id: "Microsoft.NETCore.App.Host.linux-x64", version: core100Version, alias: "Microsoft.NETCore.App.Host.linux-x64.10.0" },
 
     { id: "runtime.native.System", version: pkgVersion },
     { id: "runtime.win7-x64.runtime.native.System.Data.SqlClient.sni", version: pkgVersion, osSkip: [ "macOS", "unix" ] },
@@ -272,5 +292,5 @@ export const pkgs = [
     { id: "System.Threading.Tasks.Extensions", version: "4.6.0" }, // If you change this version, please change cacheBindingRedirects in BuildXLSdk.dsc
 
     { id: "System.Security.Cryptography.OpenSsl", version: "5.0.0" },
-    { id: "System.Collections.Immutable", version: "9.0.7" },
+    { id: "System.Collections.Immutable", version: "9.0.14" },
 ];

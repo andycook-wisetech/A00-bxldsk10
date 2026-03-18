@@ -13,7 +13,8 @@ export const systemThreadingChannelsPackages : Managed.ManagedNugetPackage[] =
 @@public
 export const bclAsyncPackages : Managed.ManagedNugetPackage[] = [
         importFrom("System.Threading.Tasks.Extensions").pkg,
-        importFrom("System.Linq.Async").pkg,
+        // System.Linq.Async conflicts with the in-box System.Linq.AsyncEnumerable in net10.0+
+        ...addIf(!isNet10OrAbove, importFrom("System.Linq.Async").pkg),
         importFrom("Microsoft.Bcl.AsyncInterfaces").pkg,
     ];
 

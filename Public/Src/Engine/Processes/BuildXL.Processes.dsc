@@ -34,7 +34,9 @@ namespace Processes {
                     runtime: [
                         Shared.Factory.createBinaryFromFiles(SysMng.Contents.all.getFile(r`runtimes/win/lib/netcoreapp2.0/System.Management.dll`))
                     ]
-                }),
+                })
+            ),
+            ...addIf(BuildXLSdk.isDotNetCoreOrStandard && !BuildXLSdk.isNet10OrAbove,
                 importFrom("System.IO.Pipelines").pkg
             ),
             importFrom("BuildXL.Utilities").Native.dll,

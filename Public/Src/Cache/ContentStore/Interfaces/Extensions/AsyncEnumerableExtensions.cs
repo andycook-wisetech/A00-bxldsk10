@@ -27,6 +27,9 @@ namespace BuildXL.Cache.ContentStore.Interfaces.Extensions
             Func<Task<IEnumerable<T>>> producerTaskFunc)
             where T : ResultBase
         {
+#if NET10_0_OR_GREATER
+            return CreateSingleProducerTaskAsyncEnumerableCore(producerTaskFunc);
+#else
             Task<IEnumerator<T>> producerTask = Task.Run(async () =>
             {
                 var enumerable = await producerTaskFunc();
@@ -46,13 +49,30 @@ namespace BuildXL.Cache.ContentStore.Interfaces.Extensions
                         enumerator.Dispose();
                         return new ValueTask();
                     }));
+#endif
         }
+
+#if NET10_0_OR_GREATER
+        private static async IAsyncEnumerable<T> CreateSingleProducerTaskAsyncEnumerableCore<T>(
+            Func<Task<IEnumerable<T>>> producerTaskFunc)
+            where T : ResultBase
+        {
+            var enumerable = await Task.Run(async () => await producerTaskFunc());
+            foreach (var item in enumerable)
+            {
+                yield return item;
+            }
+        }
+#endif
 
         /// <summary>
         /// Converts an enumerable of tasks to an async enumerable of task results
         /// </summary>
         public static System.Collections.Generic.IAsyncEnumerable<T> ToResultsAsyncEnumerable<T>(this IEnumerable<Task<T>> tasks)
         {
+#if NET10_0_OR_GREATER
+            return ToResultsAsyncEnumerableCore(tasks);
+#else
             return AsyncEnumerable.Create(
                 (token) =>
                 {
@@ -77,7 +97,18 @@ namespace BuildXL.Cache.ContentStore.Interfaces.Extensions
                             return new ValueTask();
                         });
                 });
+#endif
         }
+
+#if NET10_0_OR_GREATER
+        private static async IAsyncEnumerable<T> ToResultsAsyncEnumerableCore<T>(IEnumerable<Task<T>> tasks)
+        {
+            foreach (var task in tasks)
+            {
+                yield return await task;
+            }
+        }
+#endif
 
         /// <summary>
         /// Projects each element of an async-enumerable sequence into consecutive non-overlapping buffers which are produced based on element count information.
@@ -87,6 +118,9 @@ namespace BuildXL.Cache.ContentStore.Interfaces.Extensions
             Contract.Requires(source != null);
             Contract.Requires(count > 0);
             
+#if NET10_0_OR_GREATER
+            return BufferCore(source, count);
+#else
             return AsyncEnumerable.Create(core);
 
             async IAsyncEnumerator<IList<TSource>> core(CancellationToken cancellationToken)
@@ -110,6 +144,33 @@ namespace BuildXL.Cache.ContentStore.Interfaces.Extensions
                     yield return buffer;
                 }
             }
+#endif
         }
+
+#if NET10_0_OR_GREATER
+        private static async IAsyncEnumerable<IList<TSource>> BufferCore<TSource>(
+            IAsyncEnumerable<TSource> source,
+            int count,
+            [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            var buffer = new List<TSource>(count);
+
+            await foreach (var item in source.WithCancellation(cancellationToken).ConfigureAwait(false))
+            {
+                buffer.Add(item);
+
+                if (buffer.Count == count)
+                {
+                    yield return buffer;
+                    buffer = new List<TSource>(count);
+                }
+            }
+
+            if (buffer.Count > 0)
+            {
+                yield return buffer;
+            }
+        }
+#endif
     }
 }

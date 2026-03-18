@@ -11,6 +11,9 @@ const asp8RuntimeVersion = "8.0.21";
 const asp9RefVersion = "9.0.13";
 const asp9RuntimeVersion = "9.0.13";
 
+const asp10RefVersion = "10.0.5";
+const asp10RuntimeVersion = "10.0.5";
+
 export const pkgs = [
     // aspnet web api
     { id: "Microsoft.AspNet.WebApi.Client", version: "5.2.7" },
@@ -46,4 +49,51 @@ export const pkgs = [
         filesToExclude: [r`runtimes/linux-x64/lib/net9.0/Microsoft.Extensions.Logging.Abstractions.dll`, r`runtimes/linux-x64/lib/net9.0/Microsoft.Extensions.Logging.dll`] },
     { id: "Microsoft.AspNetCore.App.Runtime.osx-x64", version: asp9RuntimeVersion, alias: "Microsoft.AspNetCore.App.Runtime.osx-x64.9.0.0", 
         filesToExclude: [r`runtimes/osx-x64/lib/net9.0/Microsoft.Extensions.Logging.Abstractions.dll`, r`runtimes/osx-x64/lib/net9.0/Microsoft.Extensions.Logging.dll`] },
+
+    { id: "Microsoft.AspNetCore.App.Ref", version: asp10RefVersion, alias: "Microsoft.AspNetCore.App.Ref.10.0.0" },
+    // Exclude DLLs from Runtime that also exist as NuGet v9 packages (transitive deps).
+    // The NuGet v9 DLLs are deployed instead. .NET Core runtime loads by simple name
+    // and handles version differences via forward compatibility.
+    { id: "Microsoft.AspNetCore.App.Runtime.win-x64", version: asp10RuntimeVersion, alias: "Microsoft.AspNetCore.App.Runtime.win-x64.10.0.0",
+        filesToExclude: [
+            r`runtimes/win-x64/lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll`,
+            r`runtimes/win-x64/lib/net10.0/Microsoft.Extensions.DependencyInjection.dll`,
+            r`runtimes/win-x64/lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll`,
+            r`runtimes/win-x64/lib/net10.0/Microsoft.Extensions.Logging.dll`,
+            r`runtimes/win-x64/lib/net10.0/Microsoft.Extensions.Options.dll`,
+            r`runtimes/win-x64/lib/net10.0/Microsoft.Extensions.Primitives.dll`,
+            r`runtimes/win-x64/lib/net10.0/Microsoft.Extensions.Http.dll`,
+            r`runtimes/win-x64/lib/net10.0/Microsoft.Extensions.ObjectPool.dll`,
+            r`runtimes/win-x64/lib/net10.0/System.Diagnostics.EventLog.dll`,
+            r`runtimes/win-x64/lib/net10.0/System.Diagnostics.EventLog.Messages.dll`,
+            r`runtimes/win-x64/lib/net10.0/System.IO.Pipelines.dll`
+        ] },
+    { id: "Microsoft.AspNetCore.App.Runtime.linux-x64", version: asp10RuntimeVersion, alias: "Microsoft.AspNetCore.App.Runtime.linux-x64.10.0.0",
+        filesToExclude: [
+            r`runtimes/linux-x64/lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll`,
+            r`runtimes/linux-x64/lib/net10.0/Microsoft.Extensions.DependencyInjection.dll`,
+            r`runtimes/linux-x64/lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll`,
+            r`runtimes/linux-x64/lib/net10.0/Microsoft.Extensions.Logging.dll`,
+            r`runtimes/linux-x64/lib/net10.0/Microsoft.Extensions.Options.dll`,
+            r`runtimes/linux-x64/lib/net10.0/Microsoft.Extensions.Primitives.dll`,
+            r`runtimes/linux-x64/lib/net10.0/Microsoft.Extensions.Http.dll`,
+            r`runtimes/linux-x64/lib/net10.0/Microsoft.Extensions.ObjectPool.dll`,
+            r`runtimes/linux-x64/lib/net10.0/System.Diagnostics.EventLog.dll`,
+            r`runtimes/linux-x64/lib/net10.0/System.Diagnostics.EventLog.Messages.dll`,
+            r`runtimes/linux-x64/lib/net10.0/System.IO.Pipelines.dll`
+        ] },
+    { id: "Microsoft.AspNetCore.App.Runtime.osx-x64", version: asp10RuntimeVersion, alias: "Microsoft.AspNetCore.App.Runtime.osx-x64.10.0.0",
+        filesToExclude: [
+            r`runtimes/osx-x64/lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll`,
+            r`runtimes/osx-x64/lib/net10.0/Microsoft.Extensions.DependencyInjection.dll`,
+            r`runtimes/osx-x64/lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll`,
+            r`runtimes/osx-x64/lib/net10.0/Microsoft.Extensions.Logging.dll`,
+            r`runtimes/osx-x64/lib/net10.0/Microsoft.Extensions.Options.dll`,
+            r`runtimes/osx-x64/lib/net10.0/Microsoft.Extensions.Primitives.dll`,
+            r`runtimes/osx-x64/lib/net10.0/Microsoft.Extensions.Http.dll`,
+            r`runtimes/osx-x64/lib/net10.0/Microsoft.Extensions.ObjectPool.dll`,
+            r`runtimes/osx-x64/lib/net10.0/System.Diagnostics.EventLog.dll`,
+            r`runtimes/osx-x64/lib/net10.0/System.Diagnostics.EventLog.Messages.dll`,
+            r`runtimes/osx-x64/lib/net10.0/System.IO.Pipelines.dll`
+        ] },
 ];

@@ -74,22 +74,22 @@ export type ApplicationDeploymentStyle = "frameworkDependent" | "selfContained";
 export type RuntimeVersion = "win-x64" | "osx-x64" | "linux-x64";
 
 @@public
-export type DotNetCoreVersion = "net8.0" | "net9.0";
+export type DotNetCoreVersion = "net8.0" | "net9.0" | "net10.0";
 
 @@public
 export function isDotNetCore(targetFramework: TargetFrameworks.AllFrameworks) : targetFramework is DotNetCoreVersion {
-    return  targetFramework === 'net8.0' || targetFramework === 'net9.0';
+    return  targetFramework === 'net8.0' || targetFramework === 'net9.0' || targetFramework === 'net10.0';
 }
 
 namespace TargetFrameworks {
     @@public
-    export const DefaultTargetFramework = "net9.0";
+    export const DefaultTargetFramework = "net10.0";
     
     @@public
     export type DesktopTargetFrameworks = "net472";
 
     @@public
-    export type CoreClrTargetFrameworks = "net8.0" | "net9.0";
+    export type CoreClrTargetFrameworks = "net8.0" | "net9.0" | "net10.0";
 
     @@public
     export type StandardTargetFrameworks = "netstandard2.0";
@@ -129,21 +129,21 @@ namespace TargetFrameworks {
         @@public
         export interface Current extends Qualifier {
             configuration: "debug" | "release";
-            targetFramework: "net9.0",
+            targetFramework: "net10.0",
             targetRuntime: "win-x64" | "osx-x64" | "linux-x64",
         }
 
         @@public
         export interface CurrentWithStandard extends Qualifier {
             configuration: "debug" | "release";
-            targetFramework: "net9.0" | "netstandard2.0",
+            targetFramework: "net10.0" | "netstandard2.0",
             targetRuntime: "win-x64" | "osx-x64" | "linux-x64",
         }
 
         @@public
         export const current : Current = {
             configuration: qualifier.configuration,
-            targetFramework: "net9.0",
+            targetFramework: "net10.0",
             targetRuntime: 
                 Context.getCurrentHost().os === "win"   ? "win-x64" : 
                 Context.getCurrentHost().os === "macOS" ? "osx-x64" :

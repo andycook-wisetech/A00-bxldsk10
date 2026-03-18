@@ -14,33 +14,6 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "AnyBuild.SDK",
-          "Version": "0.2.0"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Aria.Cpp.SDK.win-x64",
-          "Version": "8.5.6"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "ArtifactServices.App.Shared",
-          "Version": "19.254.35907-buildid29691232"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "AsyncFixer",
           "Version": "1.6.0"
         }
@@ -185,15 +158,6 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "BuildXL.DeviceMap",
-          "Version": "0.0.1"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "BuildXL.Tools.AppHostPatcher",
           "Version": "2.0.0"
         }
@@ -205,33 +169,6 @@
         "NuGet": {
           "Name": "BuildXL.Tools.Ninjson",
           "Version": "1.11.6"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "BuildXL.Tracing.AriaTenantToken",
-          "Version": "1.0.0"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "CB.QTest",
-          "Version": "26.1.21-gd08f9304"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "CB.QTestLinux",
-          "Version": "26.1.21-gd08f9304"
         }
       }
     },
@@ -275,35 +212,8 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "DeduplicationSigned",
-          "Version": "1.0.14"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "DotNet.Glob",
           "Version": "2.0.3"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Drop.App.Core",
-          "Version": "19.254.35907-buildid29691232"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Drop.Client",
-          "Version": "19.254.35907-buildid29691232"
         }
       }
     },
@@ -455,15 +365,6 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "ItemStore.Shared",
-          "Version": "19.254.35907-buildid29691232"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "JsonDiffPatch.Net",
           "Version": "2.1.0"
         }
@@ -545,24 +446,6 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "Microsoft.Applications.Events.Server",
-          "Version": "1.1.3.308"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.Artifacts.Authentication",
-          "Version": "0.2.2"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "Microsoft.AspNet.WebApi.Client",
           "Version": "5.2.7"
         }
@@ -591,6 +474,15 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.AspNetCore.App.Ref",
+          "Version": "10.0.5"
+        }
+      }
+    },
+    {
+      "Component": {
+        "Type": "NuGet",
+        "NuGet": {
+          "Name": "Microsoft.AspNetCore.App.Ref",
           "Version": "8.0.21"
         }
       }
@@ -609,6 +501,15 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.AspNetCore.App.Runtime.linux-x64",
+          "Version": "10.0.5"
+        }
+      }
+    },
+    {
+      "Component": {
+        "Type": "NuGet",
+        "NuGet": {
+          "Name": "Microsoft.AspNetCore.App.Runtime.linux-x64",
           "Version": "8.0.21"
         }
       }
@@ -627,6 +528,15 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.AspNetCore.App.Runtime.osx-x64",
+          "Version": "10.0.5"
+        }
+      }
+    },
+    {
+      "Component": {
+        "Type": "NuGet",
+        "NuGet": {
+          "Name": "Microsoft.AspNetCore.App.Runtime.osx-x64",
           "Version": "8.0.21"
         }
       }
@@ -637,6 +547,15 @@
         "NuGet": {
           "Name": "Microsoft.AspNetCore.App.Runtime.osx-x64",
           "Version": "9.0.13"
+        }
+      }
+    },
+    {
+      "Component": {
+        "Type": "NuGet",
+        "NuGet": {
+          "Name": "Microsoft.AspNetCore.App.Runtime.win-x64",
+          "Version": "10.0.5"
         }
       }
     },
@@ -725,15 +644,6 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "Microsoft.Azure.Storage.Common",
-          "Version": "11.2.3"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "Microsoft.Bcl",
           "Version": "1.1.10"
         }
@@ -798,7 +708,7 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.Build",
-          "Version": "17.14.28"
+          "Version": "18.4.0"
         }
       }
     },
@@ -807,7 +717,7 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.Build.Framework",
-          "Version": "17.14.28"
+          "Version": "18.4.0"
         }
       }
     },
@@ -834,7 +744,7 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.Build.Runtime",
-          "Version": "17.14.28"
+          "Version": "18.4.0"
         }
       }
     },
@@ -843,7 +753,7 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.Build.Tasks.Core",
-          "Version": "17.14.28"
+          "Version": "18.4.0"
         }
       }
     },
@@ -852,7 +762,7 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.Build.Utilities.Core",
-          "Version": "17.14.28"
+          "Version": "18.4.0"
         }
       }
     },
@@ -1004,15 +914,6 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "Microsoft.ComponentDetection.Contracts",
-          "Version": "7.0.7"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "Microsoft.Composition",
           "Version": "1.0.30"
         }
@@ -1042,15 +943,6 @@
         "NuGet": {
           "Name": "Microsoft.Data.SqlClient.SNI.runtime",
           "Version": "5.2.0"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.Data.Sqlite",
-          "Version": "1.1.1"
         }
       }
     },
@@ -1382,15 +1274,6 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "Microsoft.FileFormats",
-          "Version": "1.0.560502"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "Microsoft.IO.RecyclableMemoryStream",
           "Version": "3.0.1"
         }
@@ -1499,26 +1382,8 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "Microsoft.Internal.Analyzers",
-          "Version": "2.6.11"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.Internal.VisualStudio.Interop",
-          "Version": "17.2.32405.191"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "Microsoft.NET.StringTools",
-          "Version": "17.14.28"
+          "Version": "18.4.0"
         }
       }
     },
@@ -1536,6 +1401,15 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.NETCore.App.Host.linux-x64",
+          "Version": "10.0.5"
+        }
+      }
+    },
+    {
+      "Component": {
+        "Type": "NuGet",
+        "NuGet": {
+          "Name": "Microsoft.NETCore.App.Host.linux-x64",
           "Version": "6.0.33"
         }
       }
@@ -1563,6 +1437,15 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.NETCore.App.Host.osx-x64",
+          "Version": "10.0.5"
+        }
+      }
+    },
+    {
+      "Component": {
+        "Type": "NuGet",
+        "NuGet": {
+          "Name": "Microsoft.NETCore.App.Host.osx-x64",
           "Version": "6.0.33"
         }
       }
@@ -1590,6 +1473,15 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.NETCore.App.Host.win-x64",
+          "Version": "10.0.5"
+        }
+      }
+    },
+    {
+      "Component": {
+        "Type": "NuGet",
+        "NuGet": {
+          "Name": "Microsoft.NETCore.App.Host.win-x64",
           "Version": "6.0.33"
         }
       }
@@ -1617,6 +1509,15 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.NETCore.App.Ref",
+          "Version": "10.0.5"
+        }
+      }
+    },
+    {
+      "Component": {
+        "Type": "NuGet",
+        "NuGet": {
+          "Name": "Microsoft.NETCore.App.Ref",
           "Version": "6.0.33"
         }
       }
@@ -1644,6 +1545,15 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.NETCore.App.Runtime.linux-x64",
+          "Version": "10.0.5"
+        }
+      }
+    },
+    {
+      "Component": {
+        "Type": "NuGet",
+        "NuGet": {
+          "Name": "Microsoft.NETCore.App.Runtime.linux-x64",
           "Version": "6.0.33"
         }
       }
@@ -1671,6 +1581,15 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.NETCore.App.Runtime.osx-x64",
+          "Version": "10.0.5"
+        }
+      }
+    },
+    {
+      "Component": {
+        "Type": "NuGet",
+        "NuGet": {
+          "Name": "Microsoft.NETCore.App.Runtime.osx-x64",
           "Version": "6.0.33"
         }
       }
@@ -1690,6 +1609,15 @@
         "NuGet": {
           "Name": "Microsoft.NETCore.App.Runtime.osx-x64",
           "Version": "9.0.13"
+        }
+      }
+    },
+    {
+      "Component": {
+        "Type": "NuGet",
+        "NuGet": {
+          "Name": "Microsoft.NETCore.App.Runtime.win-x64",
+          "Version": "10.0.5"
         }
       }
     },
@@ -1815,7 +1743,7 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.Net.Compilers.Toolset",
-          "Version": "4.8.0"
+          "Version": "5.3.0"
         }
       }
     },
@@ -1868,69 +1796,6 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "Microsoft.Sbom.Adapters",
-          "Version": "4.1.8"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.Sbom.Common",
-          "Version": "4.1.8"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.Sbom.Contracts",
-          "Version": "4.1.8"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.Sbom.Extensions",
-          "Version": "4.1.8"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.Sbom.Parsers.Spdx22SbomParser",
-          "Version": "4.1.8"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.SbomCore",
-          "Version": "6.2.3"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.Security.Utilities.Internal",
-          "Version": "1.19.0"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "Microsoft.ServiceHub.Analyzers",
           "Version": "3.0.1039-alpha"
         }
@@ -1976,17 +1841,8 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "Microsoft.SymbolStore",
-          "Version": "1.0.560502"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "Microsoft.TeamFoundation.DistributedTask.Common.Contracts",
-          "Version": "19.254.0-internal202503071"
+          "Version": "19.245.0-preview"
         }
       }
     },
@@ -2004,7 +1860,7 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "Microsoft.TeamFoundationServer.Client",
-          "Version": "19.254.0-internal202503071"
+          "Version": "19.245.0-preview"
         }
       }
     },
@@ -2183,15 +2039,6 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "Microsoft.VisualStudio.ProjectSystem",
-          "Version": "17.3.74-pre"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "Microsoft.VisualStudio.RemoteControl",
           "Version": "16.3.41"
         }
@@ -2237,62 +2084,8 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "Microsoft.VisualStudio.Services.ArtifactServices.Shared",
-          "Version": "19.254.35907-buildid29691232"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.VisualStudio.Services.BlobStore.Client",
-          "Version": "19.254.35907-buildid29691232"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.VisualStudio.Services.BlobStore.Client.Cache",
-          "Version": "19.254.35907-buildid29691232"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "Microsoft.VisualStudio.Services.Client",
-          "Version": "19.254.0-internal202503071"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.VisualStudio.Services.InteractiveClient",
-          "Version": "19.254.0-internal202503071"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.VisualStudio.Services.Symbol.App.Core",
-          "Version": "0.2.391"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Microsoft.VisualStudio.Services.Symbol.App.Indexer",
-          "Version": "0.2.391"
+          "Version": "19.245.0-preview"
         }
       }
     },
@@ -2588,15 +2381,6 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "Microsoft.Windows.Debuggers.SymstoreInterop",
-          "Version": "1.0.1-netstandard2.0"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "Microsoft.Windows.ProjFS",
           "Version": "1.2.19351.1"
         }
@@ -2858,15 +2642,6 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "SQLite",
-          "Version": "3.13.0"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "Serilog",
           "Version": "4.3.0"
         }
@@ -2896,15 +2671,6 @@
         "NuGet": {
           "Name": "StreamJsonRpc",
           "Version": "2.8.28"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "Symbol.Client",
-          "Version": "19.254.35907-buildid29691232"
         }
       }
     },
@@ -2967,7 +2733,7 @@
         "Type": "NuGet",
         "NuGet": {
           "Name": "System.Collections.Immutable",
-          "Version": "9.0.7"
+          "Version": "9.0.14"
         }
       }
     },
@@ -4163,15 +3929,6 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "System.ServiceProcess.ServiceController",
-          "Version": "6.0.1"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "System.Text.Encoding",
           "Version": "4.3.0"
         }
@@ -4424,26 +4181,8 @@
       "Component": {
         "Type": "NuGet",
         "NuGet": {
-          "Name": "TransientFaultHandling.Core",
-          "Version": "5.1.1209.1"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
           "Name": "Validation",
           "Version": "2.5.42"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "VisualCppTools.Internal.VS2017Layout",
-          "Version": "14.39.33521"
         }
       }
     },
@@ -4678,15 +4417,6 @@
         "NuGet": {
           "Name": "runtime.opensuse.42.1-x64.runtime.native.System.Security.Cryptography.OpenSsl",
           "Version": "4.3.2"
-        }
-      }
-    },
-    {
-      "Component": {
-        "Type": "NuGet",
-        "NuGet": {
-          "Name": "runtime.osx-x64.BuildXL",
-          "Version": "3.8.99"
         }
       }
     },

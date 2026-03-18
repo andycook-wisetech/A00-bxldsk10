@@ -78,8 +78,8 @@ config({
                 // The old compiler used by integration tests only.
                 { id: "Microsoft.Net.Compilers", version: "4.0.1" }, // Update Public/Src/Engine/UnitTests/Engine/Test.BuildXL.Engine.dsc if you change the version of Microsoft.Net.Compilers.
                 { id: "Microsoft.NETCore.Compilers", version: "4.0.1" },
-                // The package with an actual csc.dll
-                { id: "Microsoft.Net.Compilers.Toolset", version: "4.8.0" },
+                // The package with an actual csc.dll (C# 14 / .NET 10 support)
+                { id: "Microsoft.Net.Compilers.Toolset", version: "5.3.0" },
 
                 // These packages are used by log generators and because they're old
                 // we can't use the latest language features there.
@@ -324,12 +324,12 @@ config({
                     dependentPackageIdsToSkip: ["*"] },
 
                 // MSBuild. These should be used for compile references only, as at runtime one can only practically use MSBuilds from Visual Studio / dotnet CLI
-                { id: "Microsoft.Build", version: "17.14.28" },
-                { id: "Microsoft.Build.Runtime", version: "17.14.28" },
-                { id: "Microsoft.Build.Tasks.Core", version: "17.14.28" },
-                { id: "Microsoft.Build.Utilities.Core", version: "17.14.28" },
-                { id: "Microsoft.Build.Framework", version: "17.14.28" },
-                { id: "Microsoft.NET.StringTools", version: "17.14.28" },
+                { id: "Microsoft.Build", version: "18.4.0", dependentPackageIdsToSkip: ["*"] },
+                { id: "Microsoft.Build.Runtime", version: "18.4.0", dependentPackageIdsToSkip: ["*"] },
+                { id: "Microsoft.Build.Tasks.Core", version: "18.4.0", dependentPackageIdsToSkip: ["*"] },
+                { id: "Microsoft.Build.Utilities.Core", version: "18.4.0", dependentPackageIdsToSkip: ["*"] },
+                { id: "Microsoft.Build.Framework", version: "18.4.0", dependentPackageIdsToSkip: ["*"] },
+                { id: "Microsoft.NET.StringTools", version: "18.4.0" },
                 { id: "Microsoft.Build.Locator", version: "1.5.5" },
                 { id: "System.Reflection.MetadataLoadContext", version: "9.0.0"},
 
@@ -428,6 +428,7 @@ config({
         // .NET Runtimes.
         { kind: "SourceResolver", modules: [f`Public\Sdk\SelfHost\Libraries\Dotnet-Runtime-8-External\module.config.dsc`] },
         { kind: "SourceResolver", modules: [f`Public\Sdk\SelfHost\Libraries\Dotnet-Runtime-9-External\module.config.dsc`] },
+        { kind: "SourceResolver", modules: [f`Public\Sdk\SelfHost\Libraries\Dotnet-Runtime-10-External\module.config.dsc`] },
 
         {
             kind: "Download",
@@ -458,6 +459,26 @@ config({
                     moduleName: "DotNet-Runtime.linux-x64.9.0",
                     url: "https://builds.dotnet.microsoft.com/dotnet/Runtime/9.0.10/dotnet-runtime-9.0.10-linux-x64.tar.gz",
                     hash: "VSO0:5492F7D0BE49201EA23BCF30CD7F011430994DFBD8ECAFBF78F57F9EA20F2B9F00",
+                    archiveType: "tgz",
+                },
+
+                // DotNet Core Runtime 10.0.5
+                {
+                    moduleName: "DotNet-Runtime.win-x64.10.0", 
+                    url: "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.5/dotnet-runtime-10.0.5-win-x64.zip",
+                    hash: "VSO0:5EC9C2DE377CA232EB9DBDD38488DF892ABC5EFBA47800354AC52E9B6D49EF6400",
+                    archiveType: "zip",
+                },
+                {
+                    moduleName: "DotNet-Runtime.osx-x64.10.0",
+                    url: "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.5/dotnet-runtime-10.0.5-osx-x64.tar.gz",
+                    hash: "VSO0:D7292227C6D7CB52DDFFEE1A43BE6964E1B963AF2BA9D88B30E034C5E8689F9000",
+                    archiveType: "tgz",
+                },
+                {
+                    moduleName: "DotNet-Runtime.linux-x64.10.0",
+                    url: "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.5/dotnet-runtime-10.0.5-linux-x64.tar.gz",
+                    hash: "VSO0:8ADD022DC2591626B144238B0FADE1F6D076B7E4317255E3779AE4610F7BC85A00",
                     archiveType: "tgz",
                 },
 
@@ -541,7 +562,7 @@ config({
     qualifiers: {
         defaultQualifier: {
             configuration: "debug",
-            targetFramework: "net9.0",
+            targetFramework: "net10.0",
             targetRuntime:
                 Context.getCurrentHost().os === "win" ? "win-x64" :
                 Context.getCurrentHost().os === "macOS" ? "osx-x64" : "linux-x64",
@@ -549,12 +570,17 @@ config({
         namedQualifiers: {
             Debug: {
                 configuration: "debug",
-                targetFramework: "net9.0",
+                targetFramework: "net10.0",
                 targetRuntime: "win-x64",
             },
             DebugNet472: {
                 configuration: "debug",
                 targetFramework: "net472",
+                targetRuntime: "win-x64",
+            },
+            DebugNet10: {
+                configuration: "debug",
+                targetFramework: "net10.0",
                 targetRuntime: "win-x64",
             },
             DebugNet9: {
@@ -569,7 +595,12 @@ config({
             },
             DebugDotNetCoreMac: {
                 configuration: "debug",
-                targetFramework: "net9.0",
+                targetFramework: "net10.0",
+                targetRuntime: "osx-x64",
+            },
+            DebugDotNetCoreMacNet10: {
+                configuration: "debug",
+                targetFramework: "net10.0",
                 targetRuntime: "osx-x64",
             },
             DebugDotNetCoreMacNet9: {
@@ -584,7 +615,12 @@ config({
             },
             DebugLinux: {
                 configuration: "debug",
-                targetFramework: "net9.0",
+                targetFramework: "net10.0",
+                targetRuntime: "linux-x64",
+            },
+            DebugLinuxNet10: {
+                configuration: "debug",
+                targetFramework: "net10.0",
                 targetRuntime: "linux-x64",
             },
             DebugLinuxNet9: {
@@ -600,12 +636,17 @@ config({
             // Release
             Release: {
                 configuration: "release",
-                targetFramework: "net9.0",
+                targetFramework: "net10.0",
                 targetRuntime: "win-x64",
             },
             ReleaseNet472: {
                 configuration: "release",
                 targetFramework: "net472",
+                targetRuntime: "win-x64",
+            },
+            ReleaseNet10: {
+                configuration: "release",
+                targetFramework: "net10.0",
                 targetRuntime: "win-x64",
             },
             ReleaseNet9: {
@@ -620,7 +661,12 @@ config({
             },
             ReleaseDotNetCoreMac: {
                 configuration: "release",
-                targetFramework: "net9.0",
+                targetFramework: "net10.0",
+                targetRuntime: "osx-x64",
+            },
+            ReleaseDotNetCoreMacNet10: {
+                configuration: "release",
+                targetFramework: "net10.0",
                 targetRuntime: "osx-x64",
             },
             ReleaseDotNetCoreMacNet9: {
@@ -635,7 +681,12 @@ config({
             },
             ReleaseLinux: {
                 configuration: "release",
-                targetFramework: "net9.0",
+                targetFramework: "net10.0",
+                targetRuntime: "linux-x64",
+            },
+            ReleaseLinuxNet10: {
+                configuration: "release",
+                targetFramework: "net10.0",
                 targetRuntime: "linux-x64",
             },
             ReleaseLinuxNet9: {
